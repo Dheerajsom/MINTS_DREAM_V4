@@ -99,7 +99,7 @@ Open the project in **KiCad 10**. Some footprints come from the [SparkFun KiCad 
 
 ## Credits
 
-Dream is a MINTS-AI team project by Lakitha Wijeratne, John Phelan, Leonardo Murillo, Dheeraj Somashekar and Rittik Patra. For V4, Dheeraj Somashekar added the SPS30 and IPS-7100 ports, stacking header and analog input block, and Rittik Patra made the initial Orange Pi Zero 3W port.
+Dream is a MINTS-AI team project by Lakitha Wijeratne, John Phelan, Leonardo Murillo, Dheeraj Somashekar and Rittik Patra.
 
 Earlier versions: [Dream V2](https://github.com/Dheerajsom/MINTS_DREAM_V2) and the [MINTS PCB repository](https://github.com/mi3nts/PCBMints2025), which includes V3.
 
