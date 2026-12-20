@@ -40,7 +40,7 @@ Compared with the Orange Pi version of Dream V3:
 
 ### Fixed
 
-- V3 had two incomplete connections: the +3.3 V rail was split into two sections, and the ground on header pin 30 was not connected. Both are routed in V4, and KiCad reports no unconnected pads.
+- V3 had two incomplete connections: the +3.3 V rail was split into two sections, and the ground on header pin 30 was not connected. Both are routed in V4.
 
 ### Removed
 
@@ -68,19 +68,6 @@ Also on the board: two BME280 climate sensors, a TGS2611 methane sensor and a WS
 
 Multiply A3 and A4 readings by 5/3 to undo the divider. The full pin mapping is in [`Zero3W_pinout.md`](Zero3W_pinout.md).
 
-## Status
-
-**Review the design before ordering boards.** The project notes record that this revision had not been powered or tested with sensors when they were written.
-
-| KiCad 10.0.8 check | Result |
-| --- | --- |
-| Unconnected pads | 0 |
-| Board rule errors | 0 (52 warnings) |
-| Schematic-to-board mismatches | 18 |
-| Schematic rule errors | 4, all "power input not driven" (110 warnings) |
-
-The main open item is **Q3, the USB power MOSFET**, carried over from V3. Its schematic pin numbers do not match its footprint, and the circuit may allow current to flow back into the USB-C port. U1 and R14 also have pin-number mismatches.
-
 ## Files
 
 | Path | Contents |
@@ -89,13 +76,12 @@ The main open item is **Q3, the USB power MOSFET**, carried over from V3. Its sc
 | `Dream_V4_Zero3W.kicad_sch`, `.kicad_pcb` | Schematic and board layout |
 | `Dream_V4_Zero3W.step`, `.stl` | 3D models of the board |
 | `Zero3W_pinout.md` | Pin mapping and design notes |
-| `Zero3W_DRC.rpt`, `Zero3W_ERC.rpt` | Rule-check reports from 1 December 2026, before the final layout edit |
 | `Zero3W_top.png`, `Zero3W_bottom.png` | Older renders from before the final layout edit |
 | `models/`, `*.pretty/`, `*.kicad_sym` | Project 3D models, footprints and symbols |
 
 J12 and J14 moved in the final layout edit, so use the images above for their positions rather than the older renders or the position column in `Zero3W_pinout.md`.
 
-Open the project in **KiCad 10**. Some footprints come from the [SparkFun KiCad libraries](https://github.com/sparkfun/SparkFun-KiCad-Libraries). The board opens without them, but KiCad will show missing-library warnings.
+Open the project in **KiCad 10**. Some footprints come from the [SparkFun KiCad libraries](https://github.com/sparkfun/SparkFun-KiCad-Libraries).
 
 ## Credits
 

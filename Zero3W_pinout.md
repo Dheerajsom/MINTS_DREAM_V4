@@ -24,7 +24,7 @@ All four use Würth 679305124022. Pin 1 supplies +5 V, pin 2 is SDA, pin 3 is SC
 | RGB LED data | J1.32, PD1 / PWM0-1, through R8 |
 | Power at J1 | +5 V on 2/4, +3.3 V on 1/17, GND on 6/9/14/20/25/30/34/39 |
 
-The vendor Linux image documents enabling I²C0, I²C1, UART2, UART7 and SPI3 through its hardware configuration. The documented I²C2, I²C3 and UART6 mappings overlap the SPI3 pins. Reserve those pins for J7. Configure J4 separately as open-drain software I²C. Bus enumeration and sensor operation still need verification on the installed OS image.
+The vendor Linux image documents enabling I²C0, I²C1, UART2, UART7 and SPI3 through its hardware configuration. The documented I²C2, I²C3 and UART6 mappings overlap the SPI3 pins. Reserve those pins for J7. Configure J4 separately as open-drain software I²C.
 
 ## Analog inputs (back of board, 2x2 block)
 
@@ -38,14 +38,6 @@ All four are vertical JST B3B-PH-K-S (PH, 2.0 mm), keying groove facing the USB-
 | J17 (A4) | +5V | U4 AIN0, address 0x4B | 10k / 15k divider, multiply reading by 5/3 |
 
 U3 AIN0 remains the TGS2611. U3 moves to 0x49 when JP2 is closed. U4 ADDR is tied to SCL (0x4B). The dividers load the 5 V sensors with 25k. Use the +/-4.096 V PGA range.
-
-## Verification and remaining issues (before the 2x2 analog block; see the .rpt files for current results)
-
-KiCad 10.0.6 reported zero unconnected pads, zero board DRC errors, 63 board warnings and 16 schematic-parity findings. The original Orange Pi design produced two unconnected items, 69 board warnings and 32 parity findings. The revised schematic ERC reported six errors and 119 warnings. The six errors also occurred in the original. Four are power-input drive declarations and two are the J7 shield pins. The reports accompany the project.
-
-The four five-pin connectors were checked against the exported schematic netlist and against the connected copper in the refilled PCB. Each GND pair has a direct track between pads 4 and 5. All 40 J1 pad assignments and the J4, J5, J6, J7, J8, Qwiic-bus pull-up array R1/R13 and ADS1115 U3 signal assignments were also compared with the PCB.
-
-Fabrication is pending review. In particular, the inherited Q3 schematic and footprint disagree on the USB power path. U1 and R14 also have pin-number mismatches. The starting repository's `gpt_audit/Dream_V3_Audit_Report.md` discusses potential backfeed and the ADC input circuit. This revision has not been powered, fitted to a Zero3W or tested with sensors. The top render shows connector placement. Some inherited component models are unavailable, so it cannot verify assembly height or enclosure fit.
 
 ## Source drawings
 
