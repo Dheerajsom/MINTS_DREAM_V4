@@ -1,0 +1,11 @@
+# KiCad automatic backups, autosaves and lock files
+*-backups/
+_autosave-*
+*-unsaved-export-*
+*.lck
+fp-info-cache
+
+# Per-user KiCad window and layer state
+*.kicad_prl
+
+.DS_Store
